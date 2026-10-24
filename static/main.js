@@ -37,7 +37,7 @@
   }
 
   // maps data coordinates to the canvas of a square plot with padding
-  function frame(size, xr, yr, pad = 22) {
+  function frame(size, xr, yr, pad = Math.max(8, size * 0.06)) {
     const w = size - 2 * pad;
     return {
       x: v => pad + ((v - xr[0]) / (xr[1] - xr[0])) * w,
@@ -78,10 +78,11 @@
     curve(ctx, D, -1.3, 1.3, m);
     // fixed endpoints and the learnable knot
     ctx.fillStyle = css("--text");
-    for (const p of [-1, 1]) { ctx.beginPath(); ctx.arc(m.x(p), m.y(p), 4, 0, 2 * Math.PI); ctx.fill(); }
+    const dot = Math.max(3, size * 0.011);
+    for (const p of [-1, 1]) { ctx.beginPath(); ctx.arc(m.x(p), m.y(p), dot, 0, 2 * Math.PI); ctx.fill(); }
     const { c, d } = knot();
     ctx.fillStyle = css("--accent");
-    ctx.beginPath(); ctx.arc(m.x(c), m.y(d), 8, 0, 2 * Math.PI); ctx.fill();
+    ctx.beginPath(); ctx.arc(m.x(c), m.y(d), Math.max(6.5, size * 0.022), 0, 2 * Math.PI); ctx.fill();
     ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.stroke();
   }
 

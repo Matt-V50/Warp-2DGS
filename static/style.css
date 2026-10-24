@@ -130,10 +130,21 @@ footer { color: var(--muted); font-size: 0.88rem; padding: 24px 16px 48px; borde
   .hero { padding-top: 40px; }
   h1 { font-size: 2.2rem; }
   h1 .subtitle { font-size: 1.15rem; }
-  .demo { padding: 14px; }
+  .links { flex-wrap: nowrap; gap: 6px; }          /* keep the four buttons on one row */
+  .btn { padding: 5px 10px; gap: 4px; font-size: 0.76rem; white-space: nowrap; }
+  .btn svg { width: 13px; height: 13px; }
+  .demo { padding: 10px; margin-left: -6px; margin-right: -6px; }
   .abstract { text-align: left; hyphens: manual; }
-  .demo-plots { grid-template-columns: 1fr; }
-  .demo-controls label { grid-template-columns: 1fr 52px; }
-  .demo-controls label span { grid-column: 1 / -1; }
+  .demo-plots { gap: 8px; }                       /* keep D(t) and the kernel side by side while dragging */
+  .plot-label { font-size: 0.78rem; }
+  .wide-only { display: none; }
+  .demo-controls { margin-top: 12px; gap: 6px; }
+  .demo-controls label { grid-template-columns: 28px 1fr 44px; gap: 10px; }
   .thumbs button { width: 64px; }
+}
+
+@media (max-width: 380px) {
+  .links { gap: 4px; }
+  .btn { padding: 5px 8px; gap: 3px; font-size: 0.72rem; }
+  .btn svg { width: 12px; height: 12px; }
 }
