@@ -29,12 +29,17 @@ falloff, trained end to end with the rendering loss alone.
 git clone --recursive --single-branch https://github.com/Matt-V50/Warp-2DGS.git
 cd Warp-2DGS
 
+# PyTorch 2.4.1 + CUDA 12.1, including nvcc for building the extensions
 conda env create -f environment.yml
 conda activate warp2dgs
 
-# CUDA extensions (needs a CUDA toolkit matching PyTorch, tested with CUDA 12.1)
+# CUDA extensions, built with the nvcc of the environment
 pip install --no-build-isolation submodules/warp-surfel-rasterization submodules/simple-knn
 ```
+
+The environment pins `mkl=2023.1.0` (newer MKL breaks PyTorch 2.4 with `undefined symbol: iJIT_NotifyEvent`)
+and takes all `cuda-*` packages from the `nvidia/label/cuda-12.1.0` channel, so `nvcc` matches the CUDA version
+of PyTorch.
 
 The rasterizer compiles every warp kernel into its own extension, which takes about 9 minutes.
 To build only some of them:

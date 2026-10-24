@@ -1,17 +1,27 @@
 name: warp2dgs
 channels:
+  - nvidia/label/cuda-12.1.0                            # keeps every cuda-* package at 12.1
   - pytorch
   - nvidia
   - conda-forge
   - defaults
 dependencies:
-  - python=3.10
+  - python=3.10.12
   - pip
   - pytorch=2.4.1
   - torchvision=0.19.1
   - pytorch-cuda=12.1
+  # nvcc and the CUDA runtime for building the CUDA extensions
+  - nvidia/label/cuda-12.1.0::cuda-toolkit=12.1.0
+  - nvidia/label/cuda-12.1.0::cuda-nvcc=12.1.66
+  - nvidia/label/cuda-12.1.0::cuda-cudart=12.1.55      # avoids "cannot find -lcudart"
+  - mkl=2023.1.0                                        # avoids "undefined symbol: iJIT_NotifyEvent"
+  - mkl-include
+  - blas=*=mkl
+  - ffmpeg                                              # videos from render.py --render_path (mediapy)
   - pip:
-    - numpy==1.26.4
+    - numpy==1.26.4                                     # open3d 0.18 needs numpy 1.x
+    - ninja                                             # parallel build of the CUDA extensions
     - plyfile==0.8.1
     - tqdm==4.66.2
     - pillow==10.2.0
@@ -24,5 +34,6 @@ dependencies:
     - trimesh==4.3.2
     - mediapy==1.1.2
     - wandb==0.25.0
+    - dearpygui                                         # gui.py
 # CUDA extensions are built separately, see README:
 #   pip install --no-build-isolation submodules/warp-surfel-rasterization submodules/simple-knn
