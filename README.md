@@ -4,8 +4,7 @@ Huibin Li, Chul Min Yeum<br>
 CVISS Lab, University of Waterloo<br>
 **NeurIPS 2026 (Spotlight)**
 
-<!-- TODO: add [Paper](arXiv link) once it is online -->
-[Project page](https://matt-v50.github.io/Warp-2DGS/) | [NeurIPS page](https://neurips.cc/virtual/2026/loc/sydney/poster/153737) | [Rasterizer](https://github.com/Matt-V50/warp-surfel-rasterization)
+[Paper (arXiv)](https://arxiv.org/abs/2611.40152) | [Project page](https://matt-v50.github.io/Warp-2DGS/) | [NeurIPS page](https://neurips.cc/virtual/2026/loc/sydney/poster/153737) | [Rasterizer](https://github.com/Matt-V50/warp-surfel-rasterization)
 
 <p align="center">
   <img src="assets/teaser.png" width="100%" alt="2DGS vs Warp-2DGS on a synthetic 2D scene">
